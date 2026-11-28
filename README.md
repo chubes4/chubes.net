@@ -21,6 +21,7 @@ Not here: plugins with their own release cycle (Data Machine, Intelligence, DocS
 |---|---|
 | `deploy/homeboy/` | Homeboy config root: the `chubes-net` deploy project and server |
 | `deploy/tests/` | Deploy config contract test |
+| `deploy/host/` | Host-side units: nightly infrastructure upgrade, staging tmpfiles rule |
 
 ## CI
 
@@ -45,3 +46,17 @@ cd plugins/<slug>
 npm ci
 npm run build
 ```
+
+## Infrastructure upgrades
+
+Everything not in this repo is upgraded on the host by `chubes-nightly-upgrade.timer`, which fires hourly from 2am to 6am Eastern:
+
+- **Intelligence and DocSync:** the latest GitHub release zip is installed. If the site or the plugin is unhealthy afterwards, the backup is restored.
+- **Sweatpants:** the checkout is fast-forwarded to `origin/main`, reinstalled and restarted. If the service doesn't come back, it is put back on the previous commit.
+- **wp-coding-agents:** `wp-coding-agents-upgrade start` runs when the checkout is behind `origin/main`. That upgrades Homeboy (to the version wp-coding-agents pins), Roadie, Pi, Data Machine and wp-codebox, then restarts Roadie.
+
+A run defers while any Roadie session has been active in the last 30 minutes. It does the work at most once a day, and posts a report to Discord when something changed.
+
+- Preview: `chubes-nightly-upgrade --dry-run --force`
+- Install or update: `sudo deploy/host/install.sh`
+- Pause: `systemctl disable --now chubes-nightly-upgrade.timer`

@@ -1,0 +1,12 @@
+[Unit]
+Description=Run the chubes.net nightly upgrade hourly from 2am to 6am Eastern
+
+[Timer]
+# UTC. The first run with no Roadie activity does the work; later runs that
+# night exit early.
+OnCalendar=*-*-* 07..11:05:00
+RandomizedDelaySec=10min
+Persistent=false
+
+[Install]
+WantedBy=timers.target
