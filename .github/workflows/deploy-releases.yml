@@ -70,7 +70,9 @@ jobs:
           if [ "${dry_run}" = true ]; then
             command="${command} --dry-run"
           else
-            command="${command} --verify --confirm-dangerous"
+            # No --verify: it needs a local checkout, which release components
+            # don't have. It fails after the install and drops the results.
+            command="${command} --confirm-dangerous"
           fi
           {
             echo "dry_run=${dry_run}"
