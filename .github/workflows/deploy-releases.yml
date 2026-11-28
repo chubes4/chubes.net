@@ -9,7 +9,7 @@ name: Deploy releases
 #      (`deploy chubes-net-releases --outdated`). Nothing is built here.
 #   2. The agent toolchain: deploy/wp-coding-agents/upgrade.sh starts the
 #      host's own bounded self-upgrade when a newer wp-coding-agents release
-#      exists. That covers Homeboy, Roadie, Pi, Data Machine and wp-codebox.
+#      exists. That covers Homeboy, Roadie and Pi.
 #
 # Polling instead of cross-repo dispatches: a missed tick heals on the next
 # one and no other repository needs a token for this one.

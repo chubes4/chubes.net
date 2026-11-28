@@ -52,8 +52,8 @@ npm run build
 
 Everything not in this repo updates from `deploy-releases.yml`, which polls every 30 minutes. Same model as the Extra Chill monorepo's `deploy.yml`:
 
-- **Release plugins:** DocSync, registered in `deploy/homeboy/components/` and the `chubes-net-releases` project. Homeboy deploys its latest GitHub Release zip when it is newer than what's installed. Intelligence is updated by hand: `Automattic/intelligence` is private, and this workflow's token can't read it.
-- **wp-coding-agents:** `deploy/wp-coding-agents/upgrade.sh` starts the host's own bounded self-upgrade when a newer release exists. That upgrades Homeboy (to the version wp-coding-agents pins), Roadie, Pi, Data Machine and wp-codebox, then restarts Roadie. Interrupted Roadie sessions resume on their own. The `deploy` user's sudo grant for this comes from `deploy/wp-coding-agents/host.conf`. See [its README](deploy/wp-coding-agents/README.md).
+- **Release plugins:** DocSync and Data Machine, registered in `deploy/homeboy/components/` and the `chubes-net-releases` project. Homeboy deploys each one's latest GitHub Release zip when it is newer than what's installed. Intelligence is updated by hand: `Automattic/intelligence` is private, and this workflow's token can't read it.
+- **wp-coding-agents:** `deploy/wp-coding-agents/upgrade.sh` starts the host's own bounded self-upgrade when a newer release exists. That upgrades Homeboy (to the version wp-coding-agents pins), Roadie and Pi, then restarts Roadie. Interrupted Roadie sessions resume on their own. The `deploy` user's sudo grant for this comes from `deploy/wp-coding-agents/host.conf`. See [its README](deploy/wp-coding-agents/README.md).
 - **Sweatpants:** has no releases, so `sweatpants-upgrade.timer` on the host fast-forwards it to `origin/main` nightly. If the service doesn't come back, it rolls back to the previous commit.
 
 Both follow `DEPLOY_AUTOMATION`, and manual runs default to dry run. Install or update the host units with `sudo deploy/host/install.sh`.
