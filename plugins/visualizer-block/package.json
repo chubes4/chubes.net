@@ -1,6 +1,6 @@
 {
   "name": "visualizer-block",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Interactive canvas visualizations with customizable patterns and real-time controls.",
   "main": "src/index.js",
   "scripts": {

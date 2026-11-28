@@ -3,7 +3,7 @@
  * Plugin Name: Visualizer Block
  * Plugin URI: https://chubes.net
  * Description: Interactive canvas visualizations with customizable patterns and real-time controls.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: Chris Huber
  * Author URI: https://chubes.net
  * License: GPL v2 or later
@@ -38,7 +38,7 @@ class VisualizerBlock {
 	 * Plugin version
 	 * @var string
 	 */
-	const VERSION = '1.0.0';
+	const VERSION = '1.0.1';
 
 	/**
 	 * Get plugin instance (singleton)
