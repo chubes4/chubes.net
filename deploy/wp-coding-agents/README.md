@@ -2,7 +2,7 @@
 
 Ported from `Extra-Chill/extrachill` `deploy/wp-coding-agents/`. `upgrade.sh` is the same script, except it points at this repository's server config. Keep the two in step.
 
-`deploy-releases.yml` polls the latest wp-coding-agents release. When the host is behind, it SSHes in as `deploy` and runs only the root-owned `sudo wp-coding-agents-upgrade start` and `status`. That one upgrade also covers Homeboy (at the version wp-coding-agents pins), Roadie, Pi, Data Machine and wp-codebox.
+`deploy-releases.yml` polls the latest wp-coding-agents release. When the host is behind, it SSHes in as `deploy` and runs only the root-owned `sudo wp-coding-agents-upgrade start` and `status`. That one upgrade also covers Homeboy (at the version wp-coding-agents pins), Roadie and Pi.
 
 - **Grant:** `host.conf` gives `deploy` that sudo access through `SELF_UPGRADE_USERS`. wp-coding-agents reads the file from this repository's `main` through a root-owned mirror. Bootstrap once as root by running an upgrade with `--host-config-repo https://github.com/chubes4/chubes.net --host-config-path deploy/wp-coding-agents/host.conf`; later upgrades remember it.
 - **Trigger, not pin:** a release triggers the upgrade, but the wrapper applies reviewed `origin/main`. Afterwards the poller checks that `VERSION` reached at least that release.
