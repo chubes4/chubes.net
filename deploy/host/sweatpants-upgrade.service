@@ -1,0 +1,11 @@
+[Unit]
+Description=Upgrade Sweatpants to origin/main
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/sweatpants-upgrade
+Environment=TMPDIR=/var/lib/datamachine/tmp
+TimeoutStartSec=15min
+Nice=10

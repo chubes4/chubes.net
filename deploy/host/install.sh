@@ -4,12 +4,18 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-install -m 0755 chubes-nightly-upgrade.sh /usr/local/sbin/chubes-nightly-upgrade
-install -m 0644 chubes-nightly-upgrade.service /etc/systemd/system/chubes-nightly-upgrade.service
-install -m 0644 chubes-nightly-upgrade.timer /etc/systemd/system/chubes-nightly-upgrade.timer
+# Retired: replaced by .github/workflows/deploy-releases.yml.
+if [ -f /etc/systemd/system/chubes-nightly-upgrade.timer ]; then
+	systemctl disable --now chubes-nightly-upgrade.timer || true
+	rm -f /etc/systemd/system/chubes-nightly-upgrade.{timer,service} /usr/local/sbin/chubes-nightly-upgrade
+fi
+
+install -m 0755 sweatpants-upgrade.sh /usr/local/sbin/sweatpants-upgrade
+install -m 0644 sweatpants-upgrade.service /etc/systemd/system/sweatpants-upgrade.service
+install -m 0644 sweatpants-upgrade.timer /etc/systemd/system/sweatpants-upgrade.timer
 install -m 0644 homeboy-staging.tmpfiles.conf /etc/tmpfiles.d/homeboy-staging.conf
 
 systemd-tmpfiles --create /etc/tmpfiles.d/homeboy-staging.conf
 systemctl daemon-reload
-systemctl enable --now chubes-nightly-upgrade.timer
-systemctl list-timers chubes-nightly-upgrade.timer --no-pager
+systemctl enable --now sweatpants-upgrade.timer
+systemctl list-timers sweatpants-upgrade.timer --no-pager

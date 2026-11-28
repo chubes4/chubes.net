@@ -21,7 +21,8 @@ Not here: plugins with their own release cycle (Data Machine, Intelligence, DocS
 |---|---|
 | `deploy/homeboy/` | Homeboy config root: the `chubes-net` deploy project and server |
 | `deploy/tests/` | Deploy config contract test |
-| `deploy/host/` | Host-side units: nightly infrastructure upgrade, staging tmpfiles rule |
+| `deploy/host/` | Host-side units: Sweatpants upgrade timer, staging tmpfiles rule |
+| `deploy/wp-coding-agents/` | Agent toolchain self-upgrade: poller script and host opt-ins |
 
 ## CI
 
@@ -49,14 +50,10 @@ npm run build
 
 ## Infrastructure upgrades
 
-Everything not in this repo is upgraded on the host by `chubes-nightly-upgrade.timer`, which fires hourly from 2am to 6am Eastern:
+Everything not in this repo updates from `deploy-releases.yml`, which polls every 30 minutes. Same model as the Extra Chill monorepo's `deploy.yml`:
 
-- **Intelligence and DocSync:** the latest GitHub release zip is installed. If the site or the plugin is unhealthy afterwards, the backup is restored.
-- **Sweatpants:** the checkout is fast-forwarded to `origin/main`, reinstalled and restarted. If the service doesn't come back, it is put back on the previous commit.
-- **wp-coding-agents:** `wp-coding-agents-upgrade start` runs when the checkout is behind `origin/main`. That upgrades Homeboy (to the version wp-coding-agents pins), Roadie, Pi, Data Machine and wp-codebox, then restarts Roadie.
+- **Release plugins:** Intelligence and DocSync. They're registered in `deploy/homeboy/components/` and the `chubes-net-releases` project. Homeboy deploys each one's latest GitHub Release zip when it is newer than what's installed.
+- **wp-coding-agents:** `deploy/wp-coding-agents/upgrade.sh` starts the host's own bounded self-upgrade when a newer release exists. That upgrades Homeboy (to the version wp-coding-agents pins), Roadie, Pi, Data Machine and wp-codebox, then restarts Roadie. Interrupted Roadie sessions resume on their own. The `deploy` user's sudo grant for this comes from `deploy/wp-coding-agents/host.conf`. See [its README](deploy/wp-coding-agents/README.md).
+- **Sweatpants:** has no releases, so `sweatpants-upgrade.timer` on the host fast-forwards it to `origin/main` nightly. If the service doesn't come back, it rolls back to the previous commit.
 
-A run defers while any Roadie session has been active in the last 30 minutes. It does the work at most once a day, and posts a report to Discord when something changed.
-
-- Preview: `chubes-nightly-upgrade --dry-run --force`
-- Install or update: `sudo deploy/host/install.sh`
-- Pause: `systemctl disable --now chubes-nightly-upgrade.timer`
+Both follow `DEPLOY_AUTOMATION`, and manual runs default to dry run. Install or update the host units with `sudo deploy/host/install.sh`.

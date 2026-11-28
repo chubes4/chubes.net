@@ -54,8 +54,38 @@ server = json.loads((root / "deploy/homeboy/servers" / f"{project['server_id']}.
 if server.get("user") == "root":
     errors.append("deploy server user must be the restricted deploy user, not root")
 
+# Release-asset components (deploy-releases.yml): each one in
+# deploy/homeboy/components/ is attached to chubes-net-releases with the same
+# remote_path, comes from a GitHub repository, and is never also a monorepo
+# component.
+releases = json.loads((root / "deploy/homeboy/projects/chubes-net-releases/chubes-net-releases.json").read_text())
+if releases.get("server_id") != project["server_id"]:
+    errors.append("chubes-net-releases must deploy to the same server as chubes-net")
+release_attached = {c["id"]: c for c in releases["components"]}
+registered = {p.stem: json.loads(p.read_text()) for p in (root / "deploy/homeboy/components").glob("*.json")}
+for cid in sorted(set(registered) | set(release_attached)):
+    reg, att = registered.get(cid), release_attached.get(cid)
+    if reg is None:
+        errors.append(f"{cid}: attached to chubes-net-releases but has no deploy/homeboy/components/{cid}.json")
+        continue
+    if att is None:
+        errors.append(f"{cid}: registered but not attached to chubes-net-releases")
+        continue
+    if reg.get("id") != cid:
+        errors.append(f"components/{cid}.json: id {reg.get('id')!r} != file name")
+    if reg.get("remote_path") != att["remote_path"]:
+        errors.append(f"{cid}: remote_path {reg.get('remote_path')!r} != project {att['remote_path']!r}")
+    if att.get("local_path"):
+        errors.append(f"{cid}: release components have no local_path")
+    if not str(reg.get("remote_url", "")).startswith("https://github.com/"):
+        errors.append(f"{cid}: remote_url must be a GitHub repository")
+    if pathlib.PurePosixPath(att["remote_path"]).name != cid:
+        errors.append(f"{cid}: remote_path must end in the component id")
+    if any(c["id"] == cid for c in project["components"]):
+        errors.append(f"{cid}: deployed by both chubes-net and chubes-net-releases")
+
 for e in errors:
     print(f"FAIL: {e}")
 if errors:
     sys.exit(1)
-print(f"OK: {len(attached)} components attached")
+print(f"OK: {len(attached)} monorepo components, {len(release_attached)} release components")
