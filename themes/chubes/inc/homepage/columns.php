@@ -15,11 +15,13 @@ if (!defined('ABSPATH')) {
  * Render Blog column on homepage
  */
 function chubes_homepage_blog_column() {
-	$blog_query = new WP_Query([
-		'post_type'      => 'post',
-		'post_status'    => 'publish',
-		'posts_per_page' => 3,
-	]);
+	$blog_query = new WP_Query(
+		array(
+			'post_type'      => 'post',
+			'post_status'    => 'publish',
+			'posts_per_page' => 3,
+		)
+	);
 	?>
 	<div class="homepage-column">
 		<h3>Blog</h3>
