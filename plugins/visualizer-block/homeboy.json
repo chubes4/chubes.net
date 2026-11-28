@@ -354,13 +354,7 @@
   },
   "changelog_target": "docs/CHANGELOG.md",
   "extensions": {
-    "wordpress": {
-      "settings": {
-        "package_excludes": [
-          "/src"
-        ]
-      }
-    }
+    "wordpress": {}
   },
   "id": "visualizer-block",
   "remote_path": "wp-content/plugins/visualizer-block",
