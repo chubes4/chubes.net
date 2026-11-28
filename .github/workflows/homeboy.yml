@@ -38,3 +38,5 @@ jobs:
       - uses: actions/checkout@v6
       - name: Deploy config is consistent
         run: python3 deploy/tests/deploy-config-test.py
+      - name: wp-coding-agents upgrade poller
+        run: python3 deploy/tests/coding-agents-upgrade-test.py

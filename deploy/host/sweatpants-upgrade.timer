@@ -1,0 +1,9 @@
+[Unit]
+Description=Upgrade Sweatpants nightly (4am Eastern)
+
+[Timer]
+OnCalendar=*-*-* 09:05:00 UTC
+RandomizedDelaySec=10min
+
+[Install]
+WantedBy=timers.target
