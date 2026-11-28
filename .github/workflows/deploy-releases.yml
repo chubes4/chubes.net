@@ -35,8 +35,10 @@ concurrency:
   group: deploy-main
   cancel-in-progress: false
 
+# Release-asset resolution needs a newer Homeboy than deploy.yml's pin:
+# 0.459.0 resolves no remote_url components and reports success.
 env:
-  HOMEBOY_VERSION: '0.459.0'
+  HOMEBOY_VERSION: '0.473.7'
 
 jobs:
   deploy:
@@ -105,6 +107,25 @@ jobs:
             jq '[.data.results[]? | {id, status, local_version, remote_version, error}]' "${out}"
             echo '```'
           } >> "${GITHUB_STEP_SUMMARY}"
+
+      # homeboy#14813: a run that resolves nothing reports success, which is
+      # indistinguishable from a healthy no-op. Every registered component
+      # must come back in the results, deployed, planned or current.
+      - name: Reject a poll that resolved nothing
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$(ls -1 "${HOMEBOY_OUTPUT_DIR}"/operations-*.json 2>/dev/null | head -1 || true)"
+          [ -n "${out}" ] || { echo "::error::no Homeboy output to inspect"; exit 1; }
+          registered="$(jq '.components | length' deploy/homeboy/projects/chubes-net-releases/chubes-net-releases.json)"
+          resolved="$(jq '[.data.results[]?] | length' "${out}")"
+          skipped="$(jq '[.data.results[]? | select(.status == "skipped")] | length' "${out}")"
+          echo "registered ${registered}, outdated ${resolved}, skipped ${skipped}"
+          if [ "${skipped}" -gt 0 ]; then
+            echo "::error::${skipped} component(s) could not be resolved"
+            exit 1
+          fi
 
       - name: Upgrade wp-coding-agents and pinned Roadie
         if: always()
