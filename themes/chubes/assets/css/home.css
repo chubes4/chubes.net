@@ -28,7 +28,7 @@
 }
 
 @media (max-width: 425px) {
-    .home section .container ul, .journal-list {
+    .home section .container ul {
         flex-direction: column;
         padding: 0;
     }
