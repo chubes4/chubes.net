@@ -2,8 +2,8 @@
 /**
  * Homepage Column Components
  * 
- * Provides the Blog column for the homepage grid. Journal is intentionally
- * not featured here; it lives at /journal/ and is linked from the footer.
+ * Provides the Blog column for the homepage grid. Journal entries are blog
+ * posts, so they appear here too.
  * Hooks into chubes_homepage_columns action.
  */
 
@@ -15,9 +15,11 @@ if (!defined('ABSPATH')) {
  * Render Blog column on homepage
  */
 function chubes_homepage_blog_column() {
-	$blog_query = new WP_Query(chubes_blog_query_args([
+	$blog_query = new WP_Query([
+		'post_type'      => 'post',
+		'post_status'    => 'publish',
 		'posts_per_page' => 3,
-	]));
+	]);
 	?>
 	<div class="homepage-column">
 		<h3>Blog</h3>

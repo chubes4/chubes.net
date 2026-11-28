@@ -2,10 +2,10 @@
 /**
  * Standalone coverage for the Journal category (inc/journal/journal.php).
  *
- * Journal entries are ordinary posts in the `journal` category, kept out of
- * the blog index and the main feed. This checks the decisions behind that
- * with WordPress doubles: which queries count as the blog stream, what the
- * exclusion hook does to them, the query helpers, and the /journal link.
+ * Journal entries are ordinary blog posts in the `journal` category. This
+ * checks the URL layer that remains (the /journal link, the legacy-URL query
+ * var) and pins that nothing hooks into pre_get_posts to keep journal out of
+ * the blog index or the main feed.
  *
  * Standalone rather than WP_UnitTestCase because WP Codebox cannot yet run
  * PHPUnit for theme components (Extra-Chill/homeboy#17163). The
@@ -22,7 +22,6 @@ define( 'ABSPATH', __DIR__ . '/' );
 
 const JOURNAL_TERM_ID = 7;
 
-$GLOBALS['chubes_test_is_admin']   = false;
 $GLOBALS['chubes_test_permalinks'] = '/%postname%';
 
 /** WordPress term double. */
@@ -42,11 +41,25 @@ class WP_Term {
 	}
 }
 
-/** Hook registration double. */
-function add_action() {}
+$GLOBALS['chubes_test_hooks'] = array();
 
-/** Hook registration double. */
-function add_filter() {}
+/**
+ * Hook registration double: records hook names.
+ *
+ * @param string $hook Hook name.
+ */
+function add_action( $hook ) {
+	$GLOBALS['chubes_test_hooks'][] = $hook;
+}
+
+/**
+ * Hook registration double: records hook names.
+ *
+ * @param string $hook Hook name.
+ */
+function add_filter( $hook ) {
+	$GLOBALS['chubes_test_hooks'][] = $hook;
+}
 
 /**
  * @param string $slug Slug.
@@ -80,52 +93,6 @@ function get_option( $name ) {
 	return 'permalink_structure' === $name ? $GLOBALS['chubes_test_permalinks'] : false;
 }
 
-/** @return bool */
-function is_admin() {
-	return $GLOBALS['chubes_test_is_admin'];
-}
-
-/** WP_Query double: is_* flags in, query vars out. */
-class Fake_Query {
-	/** @var array<string, bool> */
-	private $flags;
-	/** @var array<string, mixed> */
-	public $vars = array();
-
-	/**
-	 * @param array<string, bool> $flags is_* flags that are true, without the is_ prefix.
-	 */
-	public function __construct( array $flags = array() ) {
-		$this->flags = $flags + array( 'main_query' => true );
-	}
-
-	/**
-	 * @param string $name Method.
-	 * @param array  $args Args.
-	 * @return bool
-	 */
-	public function __call( $name, $args ) {
-		$flag = preg_replace( '/^is_/', '', $name );
-		return ! empty( $this->flags[ $flag ] );
-	}
-
-	/**
-	 * @param string $key Var.
-	 * @return mixed
-	 */
-	public function get( $key ) {
-		return $this->vars[ $key ] ?? '';
-	}
-
-	/**
-	 * @param string $key   Var.
-	 * @param mixed  $value Value.
-	 */
-	public function set( $key, $value ) {
-		$this->vars[ $key ] = $value;
-	}
-}
-
 require_once dirname( __DIR__ ) . '/inc/journal/journal.php';
 
 $failures = 0;
@@ -145,97 +112,9 @@ function check( $label, $expected, $actual ) {
 	fwrite( STDERR, "FAIL {$label}\n  expected: " . var_export( $expected, true ) . "\n  actual:   " . var_export( $actual, true ) . "\n" );
 }
 
-// Which queries are the blog stream.
-check( 'blog index is the blog stream', true, chubes_is_blog_stream( new Fake_Query( array( 'home' => true ) ) ) );
-check( 'main /feed is the blog stream', true, chubes_is_blog_stream( new Fake_Query( array( 'feed' => true ) ) ) );
-check(
-	'category feed is not',
-	false,
-	chubes_is_blog_stream(
-		new Fake_Query(
-			array(
-				'feed'    => true,
-				'archive' => true,
-			)
-		)
-	)
-);
-check(
-	'search feed is not',
-	false,
-	chubes_is_blog_stream(
-		new Fake_Query(
-			array(
-				'feed'   => true,
-				'search' => true,
-			)
-		)
-	)
-);
-check(
-	'comment feed is not',
-	false,
-	chubes_is_blog_stream(
-		new Fake_Query(
-			array(
-				'feed'         => true,
-				'comment_feed' => true,
-			)
-		)
-	)
-);
-check(
-	'single post feed is not',
-	false,
-	chubes_is_blog_stream(
-		new Fake_Query(
-			array(
-				'feed'     => true,
-				'singular' => true,
-			)
-		)
-	)
-);
-check( 'category archive is not', false, chubes_is_blog_stream( new Fake_Query( array( 'archive' => true ) ) ) );
-
-// The exclusion hook.
-$query = new Fake_Query( array( 'home' => true ) );
-chubes_journal_exclude_from_blog( $query );
-check( 'blog index excludes the journal category', array( JOURNAL_TERM_ID ), $query->get( 'category__not_in' ) );
-
-$query = new Fake_Query( array( 'feed' => true ) );
-$query->set( 'category__not_in', array( 3 ) );
-chubes_journal_exclude_from_blog( $query );
-check( 'main feed keeps existing exclusions', array( 3, JOURNAL_TERM_ID ), $query->get( 'category__not_in' ) );
-
-$query = new Fake_Query( array( 'archive' => true ) );
-chubes_journal_exclude_from_blog( $query );
-check( 'journal archive is left alone', '', $query->get( 'category__not_in' ) );
-
-$query = new Fake_Query(
-	array(
-		'home'       => true,
-		'main_query' => false,
-	)
-);
-chubes_journal_exclude_from_blog( $query );
-check( 'secondary queries are left alone', '', $query->get( 'category__not_in' ) );
-
-$GLOBALS['chubes_test_is_admin'] = true;
-$query                           = new Fake_Query( array( 'home' => true ) );
-chubes_journal_exclude_from_blog( $query );
-check( 'admin queries are left alone', '', $query->get( 'category__not_in' ) );
-$GLOBALS['chubes_test_is_admin'] = false;
-
-// Query helpers.
-$blog = chubes_blog_query_args( array( 'posts_per_page' => 3 ) );
-check( 'blog helper excludes journal', array( JOURNAL_TERM_ID ), $blog['category__not_in'] );
-check( 'blog helper keeps caller args', 3, $blog['posts_per_page'] );
-check( 'blog helper only published posts', array( 'post', 'publish' ), array( $blog['post_type'], $blog['post_status'] ) );
-
-$journal = chubes_journal_query_args( array( 'posts_per_page' => 5 ) );
-check( 'journal helper selects the category', 'journal', $journal['category_name'] );
-check( 'journal helper keeps caller args', 5, $journal['posts_per_page'] );
+// Journal is part of the blog: nothing filters it out of the main query.
+check( 'no pre_get_posts hook', false, in_array( 'pre_get_posts', $GLOBALS['chubes_test_hooks'], true ) );
+check( 'no blog-exclusion helper', false, function_exists( 'chubes_journal_exclude_from_blog' ) );
 
 // Links and query vars.
 $journal_term = new WP_Term( JOURNAL_TERM_ID, 'journal' );
