@@ -4,7 +4,7 @@
         <div class="footer-nav">
             <ul>
                 <li><a href="<?php echo home_url('/about'); ?>">About</a></li>
-                <li><a href="<?php echo home_url('/docs'); ?>">Documentation</a></li>
+                <li><a href="<?php echo esc_url(chubes_projects_url()); ?>">Projects</a></li>
                 <li><a href="<?php echo home_url('/blog'); ?>">Blog</a></li>
                 <?php if ( current_user_can( 'read_private_pages' ) ) : ?>
                     <li><a href="<?php echo esc_url( admin_url( 'edit.php?post_type=wiki' ) ); ?>">Wiki</a></li>

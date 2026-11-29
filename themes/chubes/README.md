@@ -1,6 +1,6 @@
 # Chubes Theme
 
-Custom WordPress theme for https://chubes.net. This repository contains a modular, performance-focused WordPress theme with a documentation/project tracking system.
+Custom WordPress theme for https://chubes.net. This repository contains a modular, performance-focused WordPress theme with a curated Projects page.
 
 ## Project overview
 
@@ -9,7 +9,7 @@ Custom WordPress theme for https://chubes.net. This repository contains a modula
 - Conditional asset loading with cache-busting via `filemtime()`
 - Build script: `./build.sh` produces a ZIP for WordPress uploads in `/build/`
 - NO contact functionality (moved to chubes-contact plugin)
-- NO documentation CPT/taxonomy (handled by chubes-docs plugin)
+- Projects: curated list in `/inc/projects/projects.php`; legacy `/docs` URLs 301 to each project's GitHub home
 
 ## Quick setup (developer)
 
@@ -17,7 +17,6 @@ This theme runs in a standard WordPress environment (Local or server).
 
 - Place the theme directory in `wp-content/themes/` and activate via the WordPress admin.
 - Install and activate the chubes-contact plugin for contact form functionality.
-- Install and activate the chubes-docs plugin for documentation features.
 
 ## Build
 
