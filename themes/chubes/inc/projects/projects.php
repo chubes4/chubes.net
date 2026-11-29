@@ -56,24 +56,9 @@ function chubes_projects() {
 			'url'         => 'https://github.com/Extra-Chill/roadie',
 		),
 		array(
-			'name'        => 'Sweatpants',
-			'description' => 'Lazy man\'s automation engine for structured, composable workflows.',
-			'url'         => 'https://github.com/Extra-Chill/sweatpants',
-		),
-		array(
-			'name'        => 'Block Format Bridge',
-			'description' => 'Bidirectional content conversion between HTML, blocks and Markdown for WordPress.',
-			'url'         => 'https://github.com/chubes4/block-format-bridge',
-		),
-		array(
-			'name'        => 'HTML to Blocks Converter',
-			'description' => 'Server-side conversion of raw HTML into Gutenberg blocks.',
-			'url'         => 'https://github.com/chubes4/html-to-blocks-converter',
-		),
-		array(
-			'name'        => 'WP Site Generator',
-			'description' => 'A deterministic, self-improving agentic loop for generating WordPress sites.',
-			'url'         => 'https://github.com/chubes4/wp-site-generator',
+			'name'        => 'WP Native',
+			'description' => 'Turn any WordPress site into a React Native app. Powers the Extra Chill app.',
+			'url'         => 'https://github.com/Extra-Chill/wp-native',
 		),
 		array(
 			'name'        => 'Uptime Wars',
