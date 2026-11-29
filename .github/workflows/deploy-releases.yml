@@ -89,7 +89,7 @@ jobs:
           component: themes/chubes
           config-dir: deploy/homeboy
           version: ${{ env.HOMEBOY_VERSION }}
-          php-version: '8.4'
+          php-version: '8.5'
           extension-ref: ${{ format('v{0}', env.HOMEBOY_VERSION) }}
           commands: ${{ steps.plan.outputs.command }}
           auto-setup: 'false'

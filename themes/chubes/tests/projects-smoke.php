@@ -67,7 +67,7 @@ check( 'docs prefix lookalike untouched', null, chubes_legacy_docs_redirect_targ
 check( 'root untouched', null, chubes_legacy_docs_redirect_target( '/' ) );
 
 // Every mapped target is an absolute https URL.
-$bad = array_filter( chubes_legacy_docs_map(), static fn( $url ) => 0 !== strpos( $url, 'https://' ) );
+$bad = array_filter( chubes_legacy_docs_map(), static fn( $url ) => ! str_starts_with( $url, 'https://' ) );
 check( 'map targets are https', array(), $bad );
 
 // Projects list shape.
@@ -78,7 +78,7 @@ foreach ( chubes_projects() as $i => $project ) {
 			$shape_errors[] = "{$i}.{$key}";
 		}
 	}
-	if ( ! empty( $project['url'] ) && 0 !== strpos( $project['url'], 'https://' ) ) {
+	if ( ! empty( $project['url'] ) && ! str_starts_with( $project['url'], 'https://' ) ) {
 		$shape_errors[] = "{$i}.url not https";
 	}
 }
