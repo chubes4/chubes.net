@@ -35,6 +35,16 @@ function chubes_projects() {
 			'url'         => 'https://github.com/Extra-Chill/data-machine',
 		),
 		array(
+			'name'        => 'Agents API',
+			'description' => 'Building blocks for WordPress AI agents. The foundation Data Machine runs on.',
+			'url'         => 'https://github.com/Automattic/agents-api',
+		),
+		array(
+			'name'        => 'Static Site Importer',
+			'description' => 'Import static HTML sites into WordPress block themes.',
+			'url'         => 'https://github.com/Automattic/static-site-importer',
+		),
+		array(
 			'name'        => 'Homeboy',
 			'description' => 'Deterministic orchestration for agentic software engineering.',
 			'url'         => 'https://github.com/Extra-Chill/homeboy',
@@ -49,16 +59,6 @@ function chubes_projects() {
 			'description' => 'The independent music platform I founded, built as a WordPress multisite network.',
 			'url'         => 'https://extrachill.com',
 			'repo'        => 'https://github.com/Extra-Chill/extrachill',
-		),
-		array(
-			'name'        => 'Static Site Importer',
-			'description' => 'Import static HTML sites into WordPress block themes.',
-			'url'         => 'https://github.com/Automattic/static-site-importer',
-		),
-		array(
-			'name'        => 'Agents API',
-			'description' => 'Building blocks for WordPress AI agents. The foundation Data Machine runs on.',
-			'url'         => 'https://github.com/Automattic/agents-api',
 		),
 		array(
 			'name'        => 'Roadie',
