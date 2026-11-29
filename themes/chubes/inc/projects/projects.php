@@ -51,6 +51,16 @@ function chubes_projects() {
 			'repo'        => 'https://github.com/Extra-Chill/extrachill',
 		),
 		array(
+			'name'        => 'Static Site Importer',
+			'description' => 'Import static HTML sites into WordPress block themes.',
+			'url'         => 'https://github.com/Automattic/static-site-importer',
+		),
+		array(
+			'name'        => 'Agents API',
+			'description' => 'Building blocks for WordPress AI agents. The foundation Data Machine runs on.',
+			'url'         => 'https://github.com/Automattic/agents-api',
+		),
+		array(
 			'name'        => 'Roadie',
 			'description' => 'Chat-to-agent bridge: run coding agents from Discord or Slack.',
 			'url'         => 'https://github.com/Extra-Chill/roadie',
