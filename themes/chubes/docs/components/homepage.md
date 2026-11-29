@@ -12,23 +12,22 @@ The theme provides a dynamic homepage with hero section, content columns, and op
 
 The homepage displays content in a responsive grid using the `chubes_homepage_columns` action hook.
 
+### Projects Column
+
+- Displays the first 4 entries of `chubes_projects()` (`inc/projects/projects.php`)
+- Includes "View all Projects" link to `/projects`
+- Hook priority: 5
+
 ### Blog Column
 
-- Displays latest 3 blog posts (`post` post type)
+- Displays latest 3 posts, including journal entries (posts in the `journal` category)
 - Shows post title, date, and link to full post
 - Includes "View all Posts" link to blog archive page
 - Hook priority: 10
 
-### Journal Column
-
-- Displays latest 3 journal entries (posts in the `journal` category)
-- Shows entry title, date, and link to full entry
-- Includes "View all Journal" link to journal archive
-- Hook priority: 20
-
 ### Implementation
 
-- Location: `inc/homepage/columns.php`
+- Locations: `inc/projects/projects.php` (Projects), `inc/homepage/columns.php` (Blog)
 - Uses `WP_Query` to fetch recent posts
 - Applies `wp_reset_postdata()` after queries
 - Links use `get_permalink()` and archive link functions

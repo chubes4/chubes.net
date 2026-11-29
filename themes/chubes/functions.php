@@ -22,8 +22,6 @@ function chubes_theme_setup() {
     add_editor_style('style.css');
     add_editor_style('assets/css/root.css');
 
-    add_theme_support('docsync-templates');
-
     // Register navigation menu location
     register_nav_menus(array(
         'primary' => __('Primary Navigation', 'chubes-theme'),
@@ -54,10 +52,6 @@ remove_action('wp_print_styles', 'print_emoji_styles');
  * Modular architecture with single responsibility principle:
  * - Core: Assets, CPTs, template filters
  * - Contact: REST API for form processing with spam protection
- * 
- * Documentation CPT, project taxonomy, rewrite rules, related posts,
- * and sync fields are registered by the chubes-docs plugin which must
- * be active for documentation features.
  */
 require_once get_template_directory() . '/inc/core/breadcrumbs.php';
 require_once get_template_directory() . '/inc/core/back-navigation.php';
@@ -67,12 +61,13 @@ require_once get_template_directory() . '/inc/core/filters.php';
 require_once get_template_directory() . '/inc/core/customizer.php';
 require_once get_template_directory() . '/inc/journal/journal.php';
 require_once get_template_directory() . '/inc/homepage/columns.php';
+require_once get_template_directory() . '/inc/projects/projects.php';
+require_once get_template_directory() . '/inc/projects/legacy-docs-redirects.php';
 
 /**
  * Extend Search Results to Include Custom Post Types
  * 
  * Game is added by chubes-games plugin when active.
- * Documentation is added by chubes-docs plugin when active.
  * 
  * @param WP_Query $query The WordPress query object
  */

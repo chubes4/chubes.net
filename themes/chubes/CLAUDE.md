@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Chubes Theme is a custom WordPress theme for https://chubes.net. It is a modular, performance-oriented theme that exposes a documentation/codebase tracking system and a lightweight templating organization.
+Chubes Theme is a custom WordPress theme for https://chubes.net. It is a modular, performance-oriented theme with a curated Projects page and a lightweight templating organization.
 
 ## Agent Guidelines
 
@@ -30,7 +30,7 @@ Chubes Theme is a custom WordPress theme for https://chubes.net. It is a modular
 ### Core Structure
 - Traditional WordPress theme with modular PHP organization under `/inc/core/` and templates under `/inc/core/templates/`.
 - Journal is the `journal` category on regular posts (`/inc/journal/journal.php`), not a post type.
-- Unified hierarchical project taxonomy (registered in the `chubes-docs` plugin) used to organize project documentation and repositories.
+- Projects are a curated list in `/inc/projects/projects.php`, rendered on `/projects` (`page-projects.php`) and in the homepage Projects column. Project docs live on GitHub; `/inc/projects/legacy-docs-redirects.php` 301s old `/docs/*` URLs.
 - Asset enqueuing and conditional loading are centralized in `/inc/core/assets.php`.
 - Template hierarchy filters implemented in `/inc/core/filters.php` route templates to the flattened directory.
 
@@ -49,20 +49,10 @@ Chubes Theme is a custom WordPress theme for https://chubes.net. It is a modular
 
 
 
-### Codebase Documentation & Tracking
-- Documentation is implemented as a `documentation` post type and a hierarchical `codebase` taxonomy (both registered in the `chubes-docs` plugin).
-- Top-level taxonomy categories are expected to be: `wordpress-plugins`, `wordpress-themes`, `discord-bots`, `php-libraries` (these names are used by templates and helpers in the repository).
-- Helper functions in the chubes-docs plugin `inc/Core/Codebase.php` provide canonical resolution helpers for project taxonomy; templates and breadcrumb logic prefer these helpers.
-- Repository metadata fields and install tracking are provided by the `chubes-docs` plugin, which hooks into the theme's `chubes_codebase_registered` action.
-
-### Related Posts
-- Related documentation is selected using hierarchy-aware logic implemented in the `chubes-docs` plugin's `inc/Templates/RelatedPosts.php`.
-
 ## Asset Loading Patterns
 
 - Assets are enqueued in `/inc/core/assets.php` with conditional checks:
   - Front page: `assets/css/home.css`
-  - Documentation single posts: plugin-managed docs CSS (enqueued by `chubes-docs`)
   - Archives and taxonomy pages: `assets/css/archives.css`
   - Global mobile navigation JS: `assets/js/navigation.js`
 - Asset versions use `filemtime()` to bust caches.
@@ -70,14 +60,13 @@ Chubes Theme is a custom WordPress theme for https://chubes.net. It is a modular
 
 ## URLs and Routing
 
-- Project archive slugs follow the top-level taxonomy slugs (e.g., `/wordpress-plugins/`, `/wordpress-themes/`, `/discord-bots/`, `/php-libraries/`).
-- Documentation archives and single docs use routes under `/docs/` and are implemented with custom rewrite rules in the chubes-docs plugin `inc/Core/RewriteRules.php`.
+- `/projects` is a page using `inc/core/templates/page-projects.php`.
+- `/docs` and `/docs/<project>/...` redirect (301) to the project's current home or to `/projects`.
 
 ## Development Guidelines
 
 - Edit templates in `/inc/core/templates/` and functionality in `/inc/`.
-- Use the helper functions in the chubes-docs plugin `inc/Core/Codebase.php` for all codebase-related URL and breadcrumb generation.
-- The project does not use automated tests; manual verification is required for changes.
+- Standalone smoke tests live in `tests/*-smoke.php` (run with `php`).
 
 ## Special Rules & Constraints
 
