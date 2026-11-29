@@ -3,7 +3,7 @@
 ## Requirements
 
 - WordPress 5.0 or higher
-- PHP 7.4 or higher
+- PHP 8.5 or higher
 - MySQL 5.6 or higher
 
 ## Installation Steps

@@ -27,6 +27,7 @@ jobs:
       shared-paths: '.github/workflows/homeboy.yml'
       commands: review lint,review test
       scope: full
+      php-version: '8.5'
       differential-gating: 'true'
       baseline-commands: auto
     secrets: inherit

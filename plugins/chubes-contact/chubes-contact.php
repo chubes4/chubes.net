@@ -5,7 +5,7 @@
  * Description: A Gutenberg block-based contact form with REST API integration.
  * Version: 0.1.5
  * Requires at least: 6.0
- * Requires PHP: 7.4
+ * Requires PHP: 8.5
  * Author: Chris Huber
  * Author URI: https://chubes.net
  * License: GPL v2 or later

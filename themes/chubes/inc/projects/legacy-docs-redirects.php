@@ -92,7 +92,7 @@ function chubes_legacy_docs_redirect() {
 	$path = (string) wp_parse_url( $uri, PHP_URL_PATH );
 	$home = (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH );
 
-	if ( '' !== $home && '/' !== $home && 0 === strpos( $path, rtrim( $home, '/' ) ) ) {
+	if ( '' !== $home && '/' !== $home && str_starts_with( $path, rtrim( $home, '/' ) ) ) {
 		$path = substr( $path, strlen( rtrim( $home, '/' ) ) );
 	}
 
